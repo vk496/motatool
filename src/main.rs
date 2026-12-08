@@ -35,8 +35,8 @@ use std::sync::Arc;
     version,
     about = "Build, verify, inspect, and serve MeshCore .mota firmware-update containers.",
     long_about = "A .mota is a signed, self-verifying package of a firmware update that MeshCore nodes \
-                  fetch over LoRa, block by block. This tool makes those packages, checks them, and (soon) \
-                  serves a folder of them to a node."
+                  fetch over LoRa, block by block. This tool makes those packages, checks them, diffs firmware \
+                  into small delta updates, and serves a folder of them to a node."
 )]
 struct Cli {
     #[command(subcommand)]
