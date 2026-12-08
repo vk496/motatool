@@ -45,7 +45,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// Package a firmware as a .mota (a full image; delta support is coming).
+    /// Package a firmware as a .mota: a full image, or a delta against `--base`.
     Build(BuildArgs),
     /// Validate .mota files (block hashes, merkle root, image hash, signature).
     Verify(VerifyArgs),

@@ -59,7 +59,10 @@ pub fn target_id_for_env(env: &str) -> u32 {
 }
 
 /// Pack `"a.b.c[.d]"` into a u32 (each dotted part clamped to a byte: `a<<24 | b<<16 | c<<8 | d`).
+/// A leading `v`/`V` is accepted, as in a release tag (`v1.19.0`).
 pub fn pack_version(s: &str) -> Result<u32> {
+    let s = s.trim();
+    let s = s.strip_prefix(['v', 'V']).unwrap_or(s);
     let mut parts = [0u32; 4];
     let mut n = 0;
     for tok in s.split('.').take(4) {
@@ -80,14 +83,20 @@ pub fn pack_version(s: &str) -> Result<u32> {
         | (parts[3] & 0xFF))
 }
 
-/// Render the packed version as `"major.minor.patch"` (the prerelease byte is not shown).
+/// Render the packed version as `"major.minor.patch"`, plus `".d"` when the fourth byte is set (a fork
+/// re-release such as MeshCore's `v1.19.0.mota2`, which packs as `1.19.0.2`, must stay distinguishable).
 pub fn version_str(v: u32) -> String {
-    format!(
-        "{}.{}.{}",
+    let (a, b, c, d) = (
         (v >> 24) & 0xFF,
         (v >> 16) & 0xFF,
-        (v >> 8) & 0xFF
-    )
+        (v >> 8) & 0xFF,
+        v & 0xFF,
+    );
+    if d == 0 {
+        format!("{a}.{b}.{c}")
+    } else {
+        format!("{a}.{b}.{c}.{d}")
+    }
 }
 
 #[cfg(test)]
@@ -101,6 +110,10 @@ mod tests {
         assert!(pack_version("1..2").is_err());
         assert!(pack_version("").is_err());
         assert!(pack_version("1.2.x").is_err());
+        assert!(pack_version("v").is_err());
+        assert_eq!(pack_version("v1.19.0").unwrap(), 0x0113_0000);
+        assert_eq!(pack_version(" V1.19.0.2 ").unwrap(), 0x0113_0002);
+        assert_eq!(version_str(0x0113_0002), "1.19.0.2");
     }
 
     #[test]
