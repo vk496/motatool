@@ -101,8 +101,13 @@ are validated on every test run against the real detools decoder (see [Deltas](#
 since been removed from the MeshCore tree in favour of this one; the shared contract is the `.mota` spec, not
 any code dependency — MeshCore does not depend on motatool, nor motatool on MeshCore.
 
-`src/targets.rs` is a vendored snapshot of the firmware's generated `OtaTargets.h`
-(`target_id = sha2-256:4(env_name)`); regenerate it from there when the OTA-capable env set changes.
+`src/targets.rs` names a `target_id` (`sha2-256:4(env_name)`) for display. The firmware carries no such
+table; it is a vendored snapshot of what MeshCore's `tools/mota/gen_targets.py` prints for its OTA
+allowlist. Refresh it when that env set changes (needs `pio`; an unknown id just shows as `N/A`):
+
+```sh
+make targets MESHCORE=../MeshCore
+```
 
 ## Deltas
 

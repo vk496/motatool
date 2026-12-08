@@ -8,7 +8,7 @@
 PY ?= python3
 VENV := .venv
 
-.PHONY: build test dev-setup clean-venv
+.PHONY: build test dev-setup clean-venv targets
 
 build:
 	cargo build --release
@@ -29,3 +29,11 @@ test:
 
 clean-venv:
 	rm -rf $(VENV)
+
+# Refresh src/targets.rs (target_id -> env name) from a MeshCore checkout's OTA allowlist. Needs `pio`
+# (gen_targets.py resolves the envs with `pio project config`; set PIO=<exe> to choose one).
+MESHCORE ?= ../MeshCore
+targets:
+	cd $(MESHCORE) && $(PY) tools/mota/gen_targets.py > $(CURDIR)/.targets.txt
+	$(PY) scripts/update_targets.py .targets.txt
+	rm -f .targets.txt
