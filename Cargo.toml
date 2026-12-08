@@ -30,3 +30,17 @@ ctrlc = "3"
 
 [dev-dependencies]
 tempfile = "3"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+
+# `cargo binstall --git https://github.com/vk496/motatool motatool` fetches the prebuilt release
+# binary (see .github/workflows/release.yml) instead of compiling.
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/motatool-{ target }{ archive-suffix }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"

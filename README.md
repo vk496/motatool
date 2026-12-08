@@ -21,6 +21,45 @@ to live in the MeshCore tree, kept **byte-for-byte compatible** with the firmwar
 
 The full feature set of the old C++ tool, plus pure-Rust delta encoding (which the C++ tool never had).
 
+## Install
+
+**Linux / macOS** (x86_64 or arm64) — download the latest release binary into `~/.local/bin`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/vk496/motatool/main/install.sh | sh
+```
+
+Set `MOTATOOL_VERSION=v0.1.0` for a specific release or `MOTATOOL_INSTALL_DIR=/usr/local/bin` for another
+location. The script checks the archive's SHA-256 before installing.
+
+**Windows** — download `motatool-x86_64-pc-windows-msvc.zip` from the
+[latest release](https://github.com/vk496/motatool/releases/latest) and put `motatool.exe` on your `PATH`.
+
+**Manual download** — every release has a single-file binary per platform (the Linux ones are static, so
+they run on any distribution):
+
+| Platform | Asset |
+|---|---|
+| Linux x86_64 | [`motatool-x86_64-unknown-linux-musl.tar.gz`](https://github.com/vk496/motatool/releases/latest/download/motatool-x86_64-unknown-linux-musl.tar.gz) |
+| Linux arm64 (Raspberry Pi 4/5 64-bit, ...) | [`motatool-aarch64-unknown-linux-musl.tar.gz`](https://github.com/vk496/motatool/releases/latest/download/motatool-aarch64-unknown-linux-musl.tar.gz) |
+| macOS Apple Silicon | [`motatool-aarch64-apple-darwin.tar.gz`](https://github.com/vk496/motatool/releases/latest/download/motatool-aarch64-apple-darwin.tar.gz) |
+| macOS Intel | [`motatool-x86_64-apple-darwin.tar.gz`](https://github.com/vk496/motatool/releases/latest/download/motatool-x86_64-apple-darwin.tar.gz) |
+| Windows x86_64 | [`motatool-x86_64-pc-windows-msvc.zip`](https://github.com/vk496/motatool/releases/latest/download/motatool-x86_64-pc-windows-msvc.zip) |
+
+(macOS: a binary downloaded with a browser is quarantined; clear it with
+`xattr -d com.apple.quarantine motatool`. `curl` / `install.sh` downloads are not.)
+
+**With Cargo** — build from source (any platform with a Rust toolchain), or fetch the prebuilt binary with
+[cargo-binstall](https://github.com/cargo-bins/cargo-binstall):
+
+```sh
+cargo install --git https://github.com/vk496/motatool --locked
+cargo binstall --git https://github.com/vk496/motatool motatool
+```
+
+Releases are built by [`.github/workflows/release.yml`](.github/workflows/release.yml) when a `vX.Y.Z` tag
+matching `Cargo.toml`'s version is pushed.
+
 ## Build
 
 ```sh
